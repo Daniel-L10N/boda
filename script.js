@@ -84,14 +84,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- 3. Lógica de los Botones ---
     const cuadroInfo = document.getElementById('cuadro-info');
     document.getElementById('btn-vestimenta').addEventListener('click', () => {
-        cuadroInfo.innerHTML = "<strong>Vestimenta:</strong> Formal de noche. Hombres de traje, mujeres de vestido largo.";
+        cuadroInfo.innerHTML = "<strong>Vestimenta:</strong> <br/> mujeres Vestido largo Evitar color marfil blanco y rosa <br/> Hombres Evitar color  blanco y café obscuro.";
     });
-    document.getElementById('btn-hospedaje').addEventListener('click', () => {
-        cuadroInfo.innerHTML = "<strong>Hospedaje:</strong> Hotel Boutique Centro Tepexpan. Menciona nuestra boda para un 15% de descuento.";
-    });
+    
 
     // --- 4. Reloj en Reversa ---
-    const fechaBoda = new Date("Dec 18, 2026 16:00:00").getTime();
+    const fechaBoda = new Date("Mar 28, 2026 13:30:00").getTime();
     const elReloj = document.getElementById("reloj");
 
     setInterval(function() {

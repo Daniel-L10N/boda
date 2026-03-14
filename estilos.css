@@ -14,6 +14,7 @@ body, html {
     overscroll-behavior: none; 
 }
 
+.fecha { font-size: 1.6rem; color: #04681e; margin: 15px 0; font-family: 'Georgia', serif;}
 .pantalla-completa {
     height: 100dvh; 
     width: 100vw;
@@ -77,12 +78,12 @@ body, html {
 }
 
 .f-pag2 {
-    background-image: linear-gradient(rgba(220, 220, 220, 1), rgba(48, 47, 47, 1)), url('img3.jpeg'); /* Degradado blanco */
+    background-image: linear-gradient(rgba(220, 220, 220, 0.646), rgba(48, 47, 47, 0.295)), url('img3.jpeg'); /* Degradado blanco */
     color: var(--color-texto-oscuro);
 }
 
 .f-pag3 {
-    background-image: linear-gradient(rgba(255,255,255,0.7), rgba(112, 112, 112, 0.7)), url('img4.jpeg'); /* Degradado blanco */
+    background-image: linear-gradient(rgba(255, 255, 255, 0.498), rgba(112, 112, 112, 0.7)), url('img4.jpeg'); /* Degradado blanco */
     color: var(--color-texto-oscuro);
 }
 
@@ -164,4 +165,23 @@ button {
     box-shadow: 0 3px 6px rgba(0,0,0,0.2);
     border: none;
     cursor: pointer;
+}
+p{ font-size: 1rem; color: #333; margin: 5px 0; font-family: 'Helvetica Neue', sans-serif;}
+.contenedor-mapa {
+    width: 100%;
+    height: 200px; /* Puedes ajustar esta altura si lo quieres más grande o más chico */
+    max-height: 40vh; /* Evita que ocupe toda la pantalla en celulares pequeños */
+    margin-top: 15px;
+    border-radius: 10px;
+    overflow: hidden; /* ESTO ES LA CLAVE: Corta lo que sobresalga */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Una sombrita elegante */
+    position: relative;
+}
+.contenedor-mapa iframe {
+    width: 100% !important;
+    height: 100% !important;
+    border: none !important;
+    position: absolute;
+    top: 0;
+    left: 0;
 }
