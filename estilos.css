@@ -1,0 +1,167 @@
+:root {
+    --color-fondo: #f5e0dc; /* NUEVO: Fondo rosa pastel por fuera del libro */
+    --color-portada-texto: #fff; /* Texto blanco para la portada */
+    --color-acento: #d4af37;  /* Dorado */
+    --color-texto-oscuro: #333; /* Texto oscuro para el interior */
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Helvetica Neue', sans-serif;
+    background-color: var(--color-fondo);
+    overflow: hidden; 
+    overscroll-behavior: none; 
+}
+
+.pantalla-completa {
+    height: 100dvh; 
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.contenedor-libro {
+    perspective: 1500px;
+    width: 90vw; 
+    max-width: 400px;
+    height: 85vh; /* Un poco más alto para las imágenes */
+    max-height: 750px;
+    position: relative;
+}
+
+.libro {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.pagina {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: left center; 
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.5s;
+    border-radius: 5px 15px 15px 5px;
+    box-shadow: 5px 10px 20px rgba(0,0,0,0.2);
+    box-sizing: border-box;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    will-change: transform;
+    touch-action: none; 
+    
+    /* Configuración de imagen de fondo por defecto */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Imágenes de fondo para cada página. Reemplaza con tus fotos. */
+.f-portada {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('img1.jpeg'); /* Degradado oscuro para el texto blanco */
+    color: var(--color-portada-texto);
+    justify-content: center;
+}
+
+.f-pag1 {
+    background-image: linear-gradient(rgba(255,255,255,0.7), rgba(59, 58, 58, 0.7)), url('img2.jpeg'); /* Degradado blanco para legibilidad */
+    color: var(--color-texto-oscuro);
+}
+
+.f-pag2 {
+    background-image: linear-gradient(rgba(220, 220, 220, 1), rgba(48, 47, 47, 1)), url('img3.jpeg'); /* Degradado blanco */
+    color: var(--color-texto-oscuro);
+}
+
+.f-pag3 {
+    background-image: linear-gradient(rgba(255,255,255,0.7), rgba(112, 112, 112, 0.7)), url('img4.jpeg'); /* Degradado blanco */
+    color: var(--color-texto-oscuro);
+}
+
+.pagina.vuelta {
+    transform: rotateY(-120deg); 
+    opacity: 0; 
+    pointer-events: none; 
+}
+
+/* Tipografías y Textos */
+h1 { font-size: 2.8rem; margin-bottom: 10px; font-family: 'Georgia', serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+h2 { font-size: 1.6rem; color: #333; margin: 15px 0; font-family: 'Georgia', serif;}
+.nombres { font-size: 1.3rem; font-weight: bold; color: #5d4a44; /* Un marrón suave */}
+
+.contador-reversa {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #fff;
+    background: rgba(93, 74, 68, 0.8); /* Fondo semi-transparente marrón */
+    padding: 15px;
+    border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: auto;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Animaciones e indicadores */
+.instruccion-swipe { animation: latido 2s infinite; font-size: 0.9rem; opacity: 0.9; margin-top: 25px; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);}
+.instruccion-swipe-oscura { animation: latido 2s infinite; font-size: 0.85rem; color: #666; margin-top: auto; padding-top: 20px;}
+
+@keyframes latido {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-5px); }
+}
+
+.botones { display: flex; justify-content: space-between; width: 100%; margin-top: 20px; }
+
+button {
+    background-color: var(--color-acento);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    width: 48%; 
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.cuadro-info {
+    font-size: 0.95rem;
+    min-height: 70px; 
+    margin-top: 20px;
+    color: #444;
+    background: rgba(255, 255, 255, 0.8); /* Fondo semi-transparente blanco */
+    padding: 15px;
+    border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Botón flotante de audio */
+.btn-flotante {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #333;
+    font-size: 1.3rem;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    border: none;
+    cursor: pointer;
+}
